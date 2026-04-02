@@ -1,0 +1,30 @@
+name: Node.js CI Pipeline
+
+on:
+    push:
+        branches: ["main"]
+    pull_request:
+        branches: ["main"]
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            # 1. Get your code
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            # 2. Setup Node.js
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+
+            # 3. Install dependencies
+            - name: Install dependencies
+              run: npm install
+
+            # 4. Run your app (optional test)
+            - name: Run app
+              run: node src/index.js
